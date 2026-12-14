@@ -28,6 +28,10 @@ A lightweight, zero-build Chrome extension (Manifest V3) for customizing `tv.app
 
 Click the extension icon in Chrome to customize everything live (synced via `chrome.storage.sync` with no page reload required):
 
+<p align="center">
+  <img src="docs/popup.png" alt="Apple TV Home Customizer popup" width="320">
+</p>
+
 - **Master switch** in the header to enable or disable all customizations instantly.
 - **Pinned shelves (top of Home)** — toggle each of the 4 shelves and reorder them with `↑` / `↓`.
 - **Clutter & Layout** — `Hide other shelves by default`, `Always hide top hero banner`, and `Pause hidden hero promo video`.
@@ -62,6 +66,8 @@ apple-tv-home-customizer/
 │   ├── popup.html         # Extension popup markup
 │   ├── popup.css          # Dark theme compact popup styles
 │   └── popup.js           # Settings UI & storage sync logic
+├── docs/
+│   └── popup.png          # Popup screenshot
 └── icons/                 # Extension icons (16, 48, 128 px)
 ```
 
