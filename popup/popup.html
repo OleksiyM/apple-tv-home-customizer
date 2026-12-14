@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apple TV Home Customizer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-text">
+        <h1 class="title">Apple TV Home</h1>
+        <p class="subtitle">tv.apple.com</p>
+      </div>
+      <label class="switch" aria-label="Enable extension">
+        <input type="checkbox" id="enabledToggle">
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <main id="controlsBody" class="controls">
+      <section class="section">
+        <h2 class="section-title">Pinned shelves (top of Home)</h2>
+        <ul id="shelfList" class="shelf-list"></ul>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Clutter &amp; Layout</h2>
+        <label class="row-toggle">
+          <span>Hide other shelves by default</span>
+          <input type="checkbox" id="hideOthersToggle">
+        </label>
+        <label class="row-toggle">
+          <span>Always hide top hero banner</span>
+          <input type="checkbox" id="hideHeroToggle">
+        </label>
+        <label class="row-toggle">
+          <span>Pause hidden hero promo video</span>
+          <input type="checkbox" id="pauseHeroVideoToggle">
+        </label>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Player</h2>
+        <label class="row-toggle">
+          <span>Fix dark subtitle &amp; audio menus</span>
+          <input type="checkbox" id="fixPlayerMenusToggle">
+        </label>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Storefront Region</h2>
+        <div class="region-inline-row">
+          <label class="region-check">
+            <input type="checkbox" id="autoRedirectToggle">
+            <span>Auto-redirect `/`</span>
+          </label>
+          <div class="region-input-wrap">
+            <span class="region-prefix">tv.apple.com/</span>
+            <input
+              type="text"
+              id="regionInput"
+              class="region-input"
+              maxlength="2"
+              placeholder="ua"
+              spellcheck="false"
+              autocomplete="off"
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <button type="button" id="resetBtn" class="reset-btn">Reset to defaults</button>
+      <span id="saveStatus" class="save-status" aria-live="polite"></span>
+    </footer>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

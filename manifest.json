@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Apple TV Home Customizer",
+  "version": "1.0.0",
+  "description": "Pin Watchlist, Continue Watching, Coming to Apple TV, and For You at the top of tv.apple.com Home, hide clutter, and auto-redirect to your region.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Apple TV Home Customizer",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://tv.apple.com/"
+      ],
+      "js": [
+        "shared/config.js",
+        "content/redirect.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://tv.apple.com/*"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "js": [
+        "shared/config.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
